@@ -69,14 +69,25 @@ restarting `laya-api-key.service`, then restarting `podman-laya.service` and
 updating clients together. Never paste the key into Nix, shell history, Git,
 a build argument, or an issue.
 
-## Bifrost compatibility
+## Bifrost
 
-**This is not an OpenAI-compatible provider.** Official Laya explicitly exposes
-Jev's `/v1/systemone` contract and does not expose `/v1/chat/completions`,
-`/v1/responses`, or an OpenAI model catalogue. A Bifrost custom provider based on
-`openai` will not work merely by supplying a URL, key, and model string. Native
-clients should call Laya directly. No adapter or Bifrost change is included,
-in accordance with the requirement to keep the official server unmodified.
+Laya is not an OpenAI chat provider, but it speaks Jev's `/v1/systemone`, which
+is what Bifrost's native decision-model provider (`typesafe`) uses. In
+[hgd1-bifrost](https://github.com/jurrebuunk/hgd1-bifrost) the `typesafe`
+provider has a key `laya-local` with base URL `http://10.10.20.50:8000`, this
+server's API key and allowed model `auto`. Callers use `POST /v1/decisions`
+with model `typesafe/auto`; Laya ignores the name and routes on its own.
+
+The path needs three openings: Bifrost's `egress-laya` NetworkPolicy, the
+OPNsense rule "HGD1: K8S to hgd1-gpu1 Laya API for Bifrost" (K8S net to
+`10.10.20.50:8000`), and this host's firewall on `br0`.
+
+Bifrost's `/v1/decisions` does not forward `max_len`, so requests are read
+with Laya's default 1,536-token window
+([hgd1-bifrost#1](https://github.com/jurrebuunk/hgd1-bifrost/issues/1)).
+Measured on this CPU, directly with `max_len=8192`: 736 state tokens 6.2 s,
+2,780 tokens 27.6 s, 5,492 tokens 60 s. Inputs past ~8k tokens route to Vega
+(37k characters took ~206 s).
 
 ## Activation and acceptance
 

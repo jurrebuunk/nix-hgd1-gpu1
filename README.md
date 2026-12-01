@@ -89,8 +89,8 @@ Podman and a bounded, low-priority `compute.slice` are configured in
 on private port 8000. The gaming VM is left unchanged.
 
 See [CPU compute containers](docs/containers.md) for resource budgets and
-[Laya deployment](docs/laya.md) for activation, tests, credentials and the
-important Jev-versus-OpenAI/Bifrost protocol limitation.
+[Laya deployment](docs/laya.md) for activation, tests, credentials and how
+Bifrost uses it as a decision-model provider.
 
 ## Gaming VM
 
