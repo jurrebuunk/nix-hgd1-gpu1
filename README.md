@@ -81,6 +81,17 @@ ssh -L 47990:10.10.100.50:47990 root@192.168.2.12
 # then open https://localhost:47990
 ```
 
+## CPU compute containers
+
+Podman and a bounded, low-priority `compute.slice` are configured in
+`modules/containers.nix`. The official CPU-only Laya server is configured in
+`modules/laya.nix`, with native Vega routing, persistent cache and API-key auth
+on private port 8000. The gaming VM is left unchanged.
+
+See [CPU compute containers](docs/containers.md) for resource budgets and
+[Laya deployment](docs/laya.md) for activation, tests, credentials and the
+important Jev-versus-OpenAI/Bifrost protocol limitation.
+
 ## Gaming VM
 
 Nix activation never restarts the running VM (`restart = false`), so I apply

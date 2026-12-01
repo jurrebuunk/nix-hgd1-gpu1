@@ -26,12 +26,29 @@
           ./hardware-configuration.nix
           ./configuration.nix
           ./modules/hardware-sensors.nix
+          ./modules/containers.nix
+          ./modules/laya.nix
           ./modules/virtualization
         ];
       };
     in
     {
       nixosConfigurations.hgd1-gpu1 = mkHost;
+
+      # Use while gaming: install the host runtime without reconciling pending
+      # VM definitions or restarting/reloading the active libvirt daemon.
+      nixosConfigurations.hgd1-gpu1-containers = mkHost.extendModules {
+        modules = [
+          ({ lib, ... }: {
+            systemd.services.nixvirt.enable = lib.mkForce false;
+            systemd.services.libvirtd = {
+              restartIfChanged = false;
+              reloadIfChanged = false;
+              stopIfChanged = false;
+            };
+          })
+        ];
+      };
 
       # Alias for the first rebuild while the current hostname is still `nixos`.
       nixosConfigurations.nixos = mkHost;
