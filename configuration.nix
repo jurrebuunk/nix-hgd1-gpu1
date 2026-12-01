@@ -4,6 +4,15 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
+  # Favor CPU throughput for shader compilation in the Windows VM.
+  powerManagement.cpuFreqGovernor = "performance";
+
+  # Keep ordinary host services/users on physical core 0 (SMT CPUs 0 and 8).
+  # Leave machine.slice unrestricted so libvirt can pin the VM to other cores.
+  # This is userspace separation, not full kernel/IRQ CPU isolation.
+  systemd.slices."system".sliceConfig.AllowedCPUs = "0 8";
+  systemd.slices."user".sliceConfig.AllowedCPUs = "0 8";
+
   networking.hostName = "hgd1-gpu1";
   networking.networkmanager.enable = true;
 

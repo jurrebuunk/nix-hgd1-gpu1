@@ -19,21 +19,35 @@ in
   };
 
   cpu = {
-    vcpus = 16;
+    vcpus = 14;
     topology = {
       sockets = 1;
-      cores = 8;
+      cores = 7;
       threads = 2;
+    };
+    # Host SMT siblings are (0,8), (1,9), ... (7,15).
+    # Reserve physical core 0 for host services and QEMU emulator/I/O work.
+    pinning = {
+      hostCpuset = "0,8";
+      vcpuCpusets = [
+        "1" "9"
+        "2" "10"
+        "3" "11"
+        "4" "12"
+        "5" "13"
+        "6" "14"
+        "7" "15"
+      ];
     };
   };
 
-  memoryGiB = 32;
+  memoryGiB = 48;
 
   network = {
     bridge = lan.usersBridge;
     macAddress = lan.gamingVmMac;
-    # Windows has an inbox Intel e1000e driver, so networking works during install/OOBE.
-    model = "e1000e";
+    # Requires the NetKVM driver from the VirtIO Windows guest tools.
+    model = "virtio";
   };
 
   passthrough = {
