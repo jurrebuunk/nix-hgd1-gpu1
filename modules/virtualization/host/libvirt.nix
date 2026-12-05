@@ -11,6 +11,12 @@ in
       runAsRoot = true;
       swtpm.enable = true;
     };
+    # A VM with a passed-through GPU can't be suspended (VFIO has no
+    # migration support), so the default "suspend" failed and the host killed
+    # Windows on reboot. Shut it down cleanly instead; the next boot then
+    # starts it fresh from the current definition.
+    onShutdown = "shutdown";
+    shutdownTimeout = 180;
   };
 
   virtualisation.libvirt = {
