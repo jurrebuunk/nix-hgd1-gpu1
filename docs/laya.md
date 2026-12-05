@@ -14,7 +14,7 @@ image ID/package versions when accepting deployment.
 
 ## Native routing and residency
 
-- `LAYA_DEVICE=cpu`, four inference threads, one admitted request at a time.
+- `LAYA_DEVICE=cpu`, two inference threads (host core 0), one admitted request at a time.
 - `LAYA_PRELOAD=1`, `LAYA_MODELS=english,vega`: warm both tested lanes before HTTP startup.
 - Native Router automatically chooses encoder / Vega based on the request.
   Requests must **omit `model`** to leave that choice automatic.

@@ -91,10 +91,10 @@ in
       LAYA_AUTO_TASK = "1";
       LAYA_IDLE_UNLOAD_SECONDS = "0";
       LAYA_MAX_CONCURRENT = "1";
-      LAYA_THREADS = "4";
-      OMP_NUM_THREADS = "4";
-      MKL_NUM_THREADS = "4";
-      OPENBLAS_NUM_THREADS = "4";
+      LAYA_THREADS = "2";
+      OMP_NUM_THREADS = "2";
+      MKL_NUM_THREADS = "2";
+      OPENBLAS_NUM_THREADS = "2";
       TOKENIZERS_PARALLELISM = "false";
       HF_HOME = "/home/laya/.cache/huggingface";
       # The official Router discovers installed vegaml and auto-routes long
@@ -112,7 +112,7 @@ in
       "--pids-limit=512"
       "--memory=11g"
       "--memory-swap=11g"
-      "--cpus=4"
+      "--cpus=2"
       "--health-cmd=python -c \"import urllib.request; urllib.request.urlopen('http://10.10.20.50:8000/health', timeout=4)\""
       "--health-interval=30s"
       "--health-timeout=5s"

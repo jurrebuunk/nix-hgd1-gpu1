@@ -9,9 +9,14 @@
 
   # Keep ordinary host services/users on physical core 0 (SMT CPUs 0 and 8).
   # Leave machine.slice unrestricted so libvirt can pin the VM to other cores.
-  # This is userspace separation, not full kernel/IRQ CPU isolation.
   systemd.slices."system".sliceConfig.AllowedCPUs = "0 8";
   systemd.slices."user".sliceConfig.AllowedCPUs = "0 8";
+
+  # Default all device IRQs to core 0 as well. The single-queue r8169 NIC
+  # otherwise landed on CPU 6 (a pinned vCPU), so guest load delayed every
+  # host packet and made game streams stutter. Kernel-managed per-CPU queues
+  # (NVMe) ignore this and stay spread out.
+  boot.kernelParams = [ "irqaffinity=0,8" ];
 
   networking.hostName = "hgd1-gpu1";
   networking.networkmanager.enable = true;

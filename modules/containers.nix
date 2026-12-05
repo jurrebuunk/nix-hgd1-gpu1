@@ -30,14 +30,16 @@ in
     # Rootful, Nix-managed services only. No container API socket is enabled.
     virtualisation.containers.containersConf.settings.engine.cgroup_manager = "systemd";
 
-    # A top-level sibling of system.slice: ordinary host services remain on
-    # CPUs 0,8. These CPUs are SHARED with Windows, not reserved from the VM.
+    # A top-level sibling of system.slice, sharing host core 0 (CPUs 0,8) with
+    # host services, IRQs and QEMU's emulator/vhost threads. Keep it off the
+    # VM's pinned cores: there it stole time from the game's vCPUs. The low
+    # weight lets host networking and QEMU win on core 0.
     # Never change machine.slice or the running VM's pinning here.
     systemd.slices.compute = {
       description = "Bounded, low-priority CPU compute containers";
       sliceConfig = {
-        AllowedCPUs = "1-7 9-15";
-        CPUQuota = "400%";
+        AllowedCPUs = "0 8";
+        CPUQuota = "200%";
         CPUWeight = 10;
         MemoryAccounting = true;
         # Laya idles at ~6.5 GiB with English + Vega warm and needs >8 GiB

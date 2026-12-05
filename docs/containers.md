@@ -25,8 +25,8 @@ The aggregate policy is:
 
 | Setting | Budget |
 | --- | --- |
-| CPUs | `1-7,9-15`, shared with Windows, not exclusive |
-| CPU quota | 400% = four logical CPU equivalents total, not four reserved cores |
+| CPUs | `0,8` (host core 0), off the VM's pinned cores |
+| CPU quota | 200% = both threads of core 0 at most |
 | CPU / I/O weights | 10 (lower relative priority under contention) |
 | Memory high / maximum | 10.5 / 11 GiB for **all** managed containers together |
 | Swap | None for the compute slice |
@@ -34,7 +34,9 @@ The aggregate policy is:
 
 `compute.slice` is a sibling of `system.slice` and `machine.slice`. Ordinary
 host services retain their existing CPU restrictions. Neither Windows' CPU
-pinning/RAM nor `machine.slice` is modified. CPU weights and quotas reduce
+pinning/RAM nor `machine.slice` is modified. Containers share core 0 with the
+host, IRQs and QEMU's emulator/vhost threads; their weight of 10 keeps
+networking ahead of them. CPU weights and quotas reduce
 contention; they do not guarantee zero gaming impact. Per-process/thread
 model-runtime settings are still necessary, and image pulls/disk usage need
 monitoring. The memory ceiling is not a reservation or a substitute for checking
