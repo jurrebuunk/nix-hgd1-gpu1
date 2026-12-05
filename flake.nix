@@ -25,6 +25,7 @@
 
           ./hardware-configuration.nix
           ./configuration.nix
+          ./modules/boot-guard.nix
           ./modules/hardware-sensors.nix
           ./modules/containers.nix
           ./modules/laya.nix

@@ -32,6 +32,18 @@ nixos-rebuild switch --flake .#hgd1-gpu1 \
 From the home network, until Cloudflare/WARP access is set up, go through
 OPNsense with `NIX_SSHOPTS="-J root@192.168.2.12"` in front.
 
+For a change that needs a reboot, use the self-reverting reboot instead:
+
+```sh
+scripts/safe-reboot.sh
+```
+
+It deploys for the next boot, arms `modules/boot-guard.nix` and reboots. Once
+SSH works on the new generation, the script confirms the boot. Without that
+confirmation, the host restores the generation that was running before, ten
+minutes after boot, and reboots into it (`/var/lib/boot-guard/rolled-back`
+marks that this happened).
+
 `/etc/nixos` on the server is a checkout of this repo, so I can also rebuild
 locally after a `git pull`:
 
