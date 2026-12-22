@@ -18,6 +18,7 @@ gaming VM with the RTX 4060 passed through.
 | `configs/vms/` | One file per VM; `default.nix` lists them |
 | `modules/virtualization/host/` | libvirt, VFIO and host networking |
 | `modules/virtualization/vms/lib/` | NixVirt domain builders |
+| `vms/minecraft/` | Temporary Minecraft server in a NixOS microVM ([README](vms/minecraft/README.md)) |
 
 ## Deploy
 

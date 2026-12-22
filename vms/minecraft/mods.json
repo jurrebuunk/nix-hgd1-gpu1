@@ -1,0 +1,68 @@
+{
+  "minecraft": "1.21.1",
+  "fabricLoader": "0.20.1",
+  "packName": "buunk Minecraft",
+  "packVersion": "1",
+  "projects": [
+    "vanillabackport",
+    "fabric-api",
+    "lithium",
+    "ferrite-core"
+  ],
+  "sides": {
+    "lithium": "both",
+    "ferrite-core": "both"
+  },
+  "files": [
+    {
+      "slug": "fabric-api",
+      "version": "0.116.19+1.21.1",
+      "side": "both",
+      "filename": "fabric-api-0.116.19+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/xAFIszFy/fabric-api-0.116.19%2B1.21.1.jar",
+      "sha1": "4f99f687dd94ef664b6c43f7ad038f1cf861e8cf",
+      "sha512": "f63299c1af20f56938b34cfdd800dceb867906cd02c4c9ff05181c5f2bf4b4511febe4e0ff47541ed22684db560974b4de93952c11cc5ea77165a7c614f26b82",
+      "size": 2453994
+    },
+    {
+      "slug": "ferrite-core",
+      "version": "7.0.3-fabric",
+      "side": "both",
+      "filename": "ferritecore-7.0.3-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/sOzRw3CG/ferritecore-7.0.3-fabric.jar",
+      "sha1": "a8a6a34fcda177da2828cedef44e0e538cf78aad",
+      "sha512": "3ad31620fac4ff44327dc7dedbe162b2d978f3f246dc16255a6e400ce9592a0d326fe36a626f3c1bf30a11f813093cbb4dcc107af039cff724d0cdf648541fdf",
+      "size": 123450
+    },
+    {
+      "slug": "lithium",
+      "version": "mc1.21.1-0.15.4-fabric",
+      "side": "both",
+      "filename": "lithium-fabric-0.15.4+mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/N08Z8wog/lithium-fabric-0.15.4%2Bmc1.21.1.jar",
+      "sha1": "7d82a004403b7780d4443d8e40361a55cfd0ae63",
+      "sha512": "182064b00e6315e2255b857eaab8eb759e6b042ebd4cc8b855ff0d93f875a5a7188fac49f878d7b29d4ef7e6b6341190ad7f6f6f39f4a6d2c62003468b08e4c6",
+      "size": 797454
+    },
+    {
+      "slug": "platform",
+      "version": "1.4.2",
+      "side": "both",
+      "filename": "Platform-fabric-1.21.1-1.4.2.jar",
+      "url": "https://cdn.modrinth.com/data/i6fiqm5y/versions/UBpoaJQa/Platform-fabric-1.21.1-1.4.2.jar",
+      "sha1": "36fd15b38b7e08f3702250864fd2808c0b976bd4",
+      "sha512": "67d316a306b694dbf2c345e5d5db82b9a0810648046372fe53e787d812d18171d533b174cd2aba6ec3b31fa6c569397459157b84ed2b1fb3b432f282fca7344d",
+      "size": 837643
+    },
+    {
+      "slug": "vanillabackport",
+      "version": "1.2.2",
+      "side": "both",
+      "filename": "VanillaBackport-fabric-1.21.1-1.2.2.jar",
+      "url": "https://cdn.modrinth.com/data/6xwxDTgf/versions/pdLJZwZ1/VanillaBackport-fabric-1.21.1-1.2.2.jar",
+      "sha1": "acbe2ddd1425fe608cab0cd0b9e7848c4293545a",
+      "sha512": "5f5d60ea9d83e8bd0a7fe0965288868a9a1824863a0998f594bd88b39103cfe55fb91f9526f3ec70ec2bf0157627f9a850dcaa96321cbc19287088fdb33d2212",
+      "size": 63988749
+    }
+  ]
+}

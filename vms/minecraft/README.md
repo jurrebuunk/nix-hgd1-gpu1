@@ -1,0 +1,86 @@
+# Minecraft server (temporary)
+
+Minecraft 1.21.1 on Fabric, with [Vanilla Backport](https://modrinth.com/mod/vanillabackport)
+(Pale Garden, Creaking, Happy Ghast, new mob variants, bundles), Lithium and
+FerriteCore. It runs in its own NixOS microVM on `hgd1-gpu1`, so the host stays
+clean, and everything about it is in this folder.
+
+| | |
+| --- | --- |
+| Address for players | `mc.buunk.org` (WARP only) |
+| VM | `hgd1-minecraft`, `10.10.20.51` on `br0`, 2 vCPU on host core 0, 6 GiB (4 GiB Java heap), 40 GiB disk |
+| Data | `/var/lib/microvms/minecraft/var-lib.img` on the host; inside: `/var/lib/minecraft/buunk` |
+| Backups | Nightly at 05:00 inside the VM, `/var/lib/minecraft-backups`, 7 days |
+
+## How players get in
+
+```
+Player (WARP) → Cloudflare Gateway → tunnel hgd1-internal (k3s) → 10.10.20.51:25565
+```
+
+Adding a player:
+
+1. In Keycloak's admin console, create an account for them and put it in **`friends`**
+   (or `family`, who can reach every internal app).
+2. They install the **Cloudflare One** client (formerly WARP), choose *Log in
+   with Zero Trust*, enter team **`buunk`**, and sign in with **buunk (Keycloak)**.
+3. They import the modpack (below) into the Modrinth App or Prism Launcher,
+   start it, and add the server **`mc.buunk.org`**.
+
+`friends` only reach the Minecraft server through WARP: not other internal apps
+and not the site. To remove someone: take them out of the group and revoke their
+device in Zero Trust → Devices.
+
+## Modpack for players
+
+```sh
+./mods.py mrpack buunk-minecraft.mrpack
+```
+
+Send them that file. It holds the mods the server has (it downloads them from
+Modrinth with pinned hashes). Visual mods (Sodium, Iris, shaders) are up to each
+player and don't need the server.
+
+## Daily use
+
+```sh
+ssh jurre@10.10.20.51                              # needs WARP on vnet hgd1-admin
+tmux -S /run/minecraft/buunk.sock attach           # console; Ctrl+b d to leave
+sudo systemctl restart minecraft-server-buunk      # restart only the server
+sudo systemctl start minecraft-backup              # backup now
+```
+
+From the host: `sudo systemctl restart microvm@minecraft` restarts the VM.
+
+## Changing mods or settings
+
+1. Add the Modrinth slug to `projects` in `mods.json` (required dependencies
+   come along automatically), then `./mods.py update`.
+2. Bump `packVersion` and send players the new `.mrpack`.
+3. Deploy gpu1 (README in the repo root). The VM restarts with the change.
+
+Server settings (`serverProperties`, the whitelist) are in `guest.nix`. To use a
+whitelist: set `white-list = true` and fill `whitelist = { name = "uuid"; }`.
+
+## Performance
+
+The VM shares host core 0 with Laya and host services, and never uses the gaming
+VM's cores. If the server lags: give the gaming VM 6 cores in
+`configs/vms/win11-gaming.nix` and set `AllowedCPUs` in `default.nix` to the
+freed core (for example `"7 15"`).
+
+## Removing it
+
+1. Here: delete `vms/minecraft/`, the `./vms/minecraft` line and the inputs
+   `microvm` and `nix-minecraft` in `flake.nix`, and `nix flake lock`. Optionally
+   put `memoryGiB` back to 48 in `configs/vms/win11-gaming.nix`.
+2. Deploy, then on the host: `sudo rm -rf /var/lib/microvms/minecraft`
+   (copy the world out first if you want to keep it).
+3. `hgd1-k8s`: delete `infrastructure/cloudflared-internal/egress-minecraft.yaml`
+   (and its line in that `kustomization.yaml`), the `minecraft.server` key in
+   `infrastructure/coredns/coredns-custom.yaml`, and the `warp` role of `friends`
+   in `platform/keycloak-realm/hgd1.yaml` if they no longer need WARP.
+4. Cloudflare Zero Trust: delete the hostname route `mc.buunk.org` and the
+   Gateway rule *hgd1-internal: allow friends to Minecraft*.
+5. OPNsense: delete the K8S rule *HGD1: K8S to hgd1-gpu1 Minecraft VM*
+   (and its row in `hgd1-network` docs/reference/firewall.md).

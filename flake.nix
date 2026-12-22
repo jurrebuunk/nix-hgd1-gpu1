@@ -9,6 +9,16 @@
       url = "github:AshleyYakeley/NixVirt/6d213ab42f72ba41c2eb4e6bdb97581c0642d942";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Temporary Minecraft VM (vms/minecraft/); remove both with it.
+    microvm = {
+      url = "github:microvm-nix/microvm.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nix-minecraft = {
+      url = "github:Infinidoge/nix-minecraft";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -30,6 +40,7 @@
           ./modules/containers.nix
           ./modules/laya.nix
           ./modules/virtualization
+          ./vms/minecraft
         ];
       };
     in

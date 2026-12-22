@@ -43,8 +43,9 @@ in
         CPUWeight = 10;
         MemoryAccounting = true;
         # Laya idles at ~6.5 GiB with English + Vega warm and needs >8 GiB
-        # for long-context Vega requests. Host has 64G, the VM takes ~49.4G,
-        # so 11G leaves ~2.5G for the host. No swap: do not raise further.
+        # for long-context Vega requests. Host has 64G, the gaming VM takes
+        # ~43.4G (42G guest) and the Minecraft VM 6G, so 11G leaves ~2.5G for
+        # the host. No swap: do not raise further.
         MemoryHigh = "10752M";
         MemoryMax = "11G";
         MemorySwapMax = 0;

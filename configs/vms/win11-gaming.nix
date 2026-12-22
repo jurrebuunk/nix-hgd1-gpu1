@@ -41,7 +41,8 @@ in
     };
   };
 
-  memoryGiB = 48;
+  # 42, not 48: leaves room for the Minecraft VM (vms/minecraft, 6 GiB).
+  memoryGiB = 42;
 
   network = {
     bridge = lan.usersBridge;
