@@ -21,15 +21,18 @@ Player (WARP) → Cloudflare Gateway → tunnel hgd1-internal (k3s) → 10.10.20
 Adding a player:
 
 1. In Keycloak's admin console, create an account for them and put it in **`friends`**
-   (or `family`, who can reach every internal app).
+   (or `family`). Those groups carry the role `cloudflare-zero-trust/minecraft`,
+   and that role is the only thing Cloudflare checks: who plays is decided in
+   Keycloak (`hgd1-k8s` `platform/keycloak-realm/hgd1.yaml`), not in Cloudflare.
 2. They install the **Cloudflare One** client (formerly WARP), choose *Log in
    with Zero Trust*, enter team **`buunk`**, and sign in with **buunk (Keycloak)**.
 3. They import the modpack (below) into the Modrinth App or Prism Launcher,
    start it, and add the server **`mc.buunk.org`**.
 
 `friends` only reach the Minecraft server through WARP: not other internal apps
-and not the site. To remove someone: take them out of the group and revoke their
-device in Zero Trust → Devices.
+and not the site. A group change counts after they sign in to WARP again. To
+remove someone: take them out of the group and revoke their device in Zero
+Trust → Devices.
 
 ## Modpack for players
 
@@ -78,9 +81,10 @@ freed core (for example `"7 15"`).
    (copy the world out first if you want to keep it).
 3. `hgd1-k8s`: delete `infrastructure/cloudflared-internal/egress-minecraft.yaml`
    (and its line in that `kustomization.yaml`), the `minecraft.server` key in
-   `infrastructure/coredns/coredns-custom.yaml`, and the `warp` role of `friends`
-   in `platform/keycloak-realm/hgd1.yaml` if they no longer need WARP.
+   `infrastructure/coredns/coredns-custom.yaml`, and in
+   `platform/keycloak-realm/hgd1.yaml` the client role `minecraft` (and the
+   `warp` role of `friends` if they no longer need WARP).
 4. Cloudflare Zero Trust: delete the hostname route `mc.buunk.org` and the
-   Gateway rule *hgd1-internal: allow friends to Minecraft*.
+   Gateway rule *hgd1-internal: allow Keycloak role minecraft to Minecraft*.
 5. OPNsense: delete the K8S rule *HGD1: K8S to hgd1-gpu1 Minecraft VM*
    (and its row in `hgd1-network` docs/reference/firewall.md).
