@@ -108,7 +108,7 @@ in
     inherit dataDir;
     servers.${server} = {
       enable = true;
-      package = inputs.nix-minecraft.legacyPackages.${pkgs.system}.fabricServers."fabric-${
+      package = inputs.nix-minecraft.legacyPackages.${pkgs.stdenv.hostPlatform.system}.fabricServers."fabric-${
         lib.replaceStrings [ "." ] [ "_" ] mods.minecraft
       }".override { loaderVersion = mods.fabricLoader; };
       jvmOpts = "-Xms2G -Xmx${vm.heap} -XX:+UseG1GC -XX:MaxGCPauseMillis=100";
