@@ -114,7 +114,7 @@ in
       jvmOpts = "-Xms2G -Xmx${vm.heap} -XX:+UseG1GC -XX:MaxGCPauseMillis=100";
       serverProperties = {
         server-port = vm.port;
-        motd = "buunk";
+        motd = "Survival with friends";
         difficulty = "normal";
         max-players = 10;
         view-distance = 10;
