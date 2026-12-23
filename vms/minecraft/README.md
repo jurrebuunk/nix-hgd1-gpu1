@@ -1,8 +1,10 @@
 # Minecraft server (temporary)
 
-Minecraft 1.21.1 on Fabric, with [Vanilla Backport](https://modrinth.com/mod/vanillabackport)
-(Pale Garden, Creaking, Happy Ghast, new mob variants, bundles), Lithium and
-FerriteCore. It runs in its own NixOS microVM on `hgd1-gpu1`, so the host stays
+Minecraft 1.21.1 on Fabric with the player pack *buunk Minecraft* (`mods.json`):
+Vanilla Backport (Pale Garden, Creaking, Happy Ghast, mob variants, bundles),
+Nature's Spirit + Lithostitched (world generation), Naturalist (animals),
+Plasmo Voice (proximity voice chat, UDP on the game port), Lithium and
+FerriteCore; Sodium, Iris, Better Clouds and Talking Heads are client-only. It runs in its own NixOS microVM on `hgd1-gpu1`, so the host stays
 clean, and everything about it is in this folder.
 
 | | |
@@ -20,8 +22,9 @@ Player (WARP) → Cloudflare Gateway → tunnel hgd1-internal (k3s) → 10.10.20
 
 Adding a player:
 
-1. In Keycloak's admin console, create an account for them and put it in **`friends`**
-   (or `family`). Those groups carry the role `cloudflare-zero-trust/minecraft`,
+1. In Keycloak's admin console, create an account for them and put it in
+   **`players`** (Minecraft only: no app, no Cloudreve, not the site), or
+   `friends`/`family`. Those groups carry the role `cloudflare-zero-trust/minecraft`,
    and that role is the only thing Cloudflare checks: who plays is decided in
    Keycloak (`hgd1-k8s` `platform/keycloak-realm/hgd1.yaml`), not in Cloudflare.
 2. They install the **Cloudflare One** client (formerly WARP), choose *Log in
@@ -29,15 +32,16 @@ Adding a player:
 3. They import the modpack (below) into the Modrinth App or Prism Launcher,
    start it, and add the server **`mc.buunk.org`**.
 
-`friends` only reach the Minecraft server through WARP: not other internal apps
-and not the site. A group change counts after they sign in to WARP again. To
+`players` and `friends` only reach the Minecraft server through WARP: not other
+internal apps and not the site. A group change counts after they sign in to WARP again. To
 remove someone: take them out of the group and revoke their device in Zero
 Trust → Devices.
 
 ## Modpack for players
 
 ```sh
-./mods.py mrpack buunk-minecraft.mrpack
+./mods.py import pack.mrpack            # someone's export from Modrinth App/Prism
+./mods.py mrpack buunk-minecraft.mrpack # the pack to hand out
 ```
 
 Send them that file. It holds the mods the server has (it downloads them from
@@ -86,5 +90,6 @@ freed core (for example `"7 15"`).
    `warp` role of `friends` if they no longer need WARP).
 4. Cloudflare Zero Trust: delete the hostname route `mc.buunk.org` and the
    Gateway rule *hgd1-internal: allow Keycloak role minecraft to Minecraft*.
-5. OPNsense: delete the K8S rule *HGD1: K8S to hgd1-gpu1 Minecraft VM*
+5. Keycloak: the group `players` (and its accounts) in the realm / admin console.
+6. OPNsense: delete the K8S rule *HGD1: K8S to hgd1-gpu1 Minecraft VM*
    (and its row in `hgd1-network` docs/reference/firewall.md).
