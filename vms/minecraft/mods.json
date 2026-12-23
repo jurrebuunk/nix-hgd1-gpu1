@@ -18,7 +18,8 @@
     "sodium",
     "talkingheads",
     "vanillabackport",
-    "yacl"
+    "yacl",
+    "pv-addon-groups"
   ],
   "sides": {
     "better-clouds": "client",
@@ -147,6 +148,16 @@
       "sha1": "36fd15b38b7e08f3702250864fd2808c0b976bd4",
       "sha512": "67d316a306b694dbf2c345e5d5db82b9a0810648046372fe53e787d812d18171d533b174cd2aba6ec3b31fa6c569397459157b84ed2b1fb3b432f282fca7344d",
       "size": 837643
+    },
+    {
+      "slug": "pv-addon-groups",
+      "version": "1.1.1",
+      "side": "server",
+      "filename": "pv-addon-groups-1.1.1.jar",
+      "url": "https://cdn.modrinth.com/data/g2HFPeCl/versions/IekmKjyq/pv-addon-groups-1.1.1.jar",
+      "sha1": "065b44daef8f25d0cf35c24da7239ec3921aa5da",
+      "sha512": "814a1671cf2ca644aa3a71808db8d73ebe71b3d5ec5108da1f0fa6c00fc41518d4d8605a530546fb17afcec85ec63ff81ad829919e2c737ba897086b73bbca8f",
+      "size": 164468
     },
     {
       "slug": "sodium",

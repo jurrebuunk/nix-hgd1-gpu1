@@ -4,6 +4,7 @@
     ./mods.py update          resolve `projects` in mods.json (plus their required
                               dependencies) to the newest release for `minecraft`
                               on Fabric, and write the pinned files back
+    ./mods.py add SLUG [VER]  pin one more mod (newest release or VER), keep the rest
     ./mods.py import PACK     take the exact mods of a .mrpack someone made in the
                               Modrinth App or Prism (server/client split from it)
     ./mods.py mrpack OUT      write a Modrinth modpack (.mrpack) with every mod
@@ -74,6 +75,40 @@ def update(cfg):
         print(f"{f['slug']:24} {f['version']:28} {f['side']}")
 
 
+def add(cfg, slug, version=None):
+    """Pin one project (newest release, or VERSION) without touching the rest."""
+    project = get(f"/project/{slug}")
+    versions = get(f"/project/{project['id']}/version",
+                   game_versions=[cfg["minecraft"]], loaders=["fabric"])
+    v = next((x for x in versions if x["version_number"] == version), None) if version \
+        else next((x for x in versions if x["version_type"] == "release"), None)
+    if v is None:
+        sys.exit(f"{slug}: no matching Fabric version for {cfg['minecraft']}")
+    f = next(f for f in v["files"] if f["primary"])
+    have = {x["slug"] for x in cfg["files"]}
+    for d in v["dependencies"]:
+        if d["dependency_type"] == "required" and d["project_id"]:
+            dep = get(f"/project/{d['project_id']}")["slug"]
+            if dep not in have:
+                sys.exit(f"{slug} needs {dep}: add that first")
+    entry = {
+        "slug": project["slug"],
+        "version": v["version_number"],
+        "side": cfg.get("sides", {}).get(project["slug"], side(project)),
+        "filename": f["filename"],
+        "url": f["url"],
+        "sha1": f["hashes"]["sha1"],
+        "sha512": f["hashes"]["sha512"],
+        "size": f["size"],
+    }
+    cfg["files"] = sorted([x for x in cfg["files"] if x["slug"] != project["slug"]] + [entry],
+                          key=lambda x: x["slug"])
+    if project["slug"] not in cfg["projects"]:
+        cfg["projects"].append(project["slug"])
+    MODS.write_text(json.dumps(cfg, indent=2) + "\n")
+    print(f"{entry['slug']:28} {entry['version']:28} {entry['side']}")
+
+
 def import_pack(cfg, path):
     """Take the exact files of a player's .mrpack (Modrinth App / Prism export)."""
     with zipfile.ZipFile(path) as z:
@@ -134,6 +169,8 @@ if __name__ == "__main__":
     cfg = json.loads(MODS.read_text())
     if sys.argv[1:2] == ["update"]:
         update(cfg)
+    elif sys.argv[1:2] == ["add"] and len(sys.argv) in (3, 4):
+        add(cfg, *sys.argv[2:])
     elif sys.argv[1:2] == ["import"] and len(sys.argv) == 3:
         import_pack(cfg, sys.argv[2])
     elif sys.argv[1:2] == ["mrpack"] and len(sys.argv) == 3:
