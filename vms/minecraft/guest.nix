@@ -53,6 +53,8 @@ in
     nameservers = [ vm.gateway ];
     timeServers = [ vm.gateway ];
     firewall.allowedTCPPorts = [ 22 vm.port ];
+    # Plasmo Voice: voice over UDP on the game port.
+    firewall.allowedUDPPorts = [ vm.port ];
   };
   systemd.network = {
     enable = true;

@@ -2,18 +2,52 @@
   "minecraft": "1.21.1",
   "fabricLoader": "0.20.1",
   "packName": "buunk Minecraft",
-  "packVersion": "1",
+  "packVersion": "1.0.0",
   "projects": [
-    "vanillabackport",
+    "better-clouds",
     "fabric-api",
+    "ferrite-core",
+    "iris",
     "lithium",
-    "ferrite-core"
+    "lithostitched",
+    "naturalist",
+    "natures-spirit",
+    "plasmo-voice",
+    "plasmo-voice-groups-gui",
+    "platform",
+    "sodium",
+    "talkingheads",
+    "vanillabackport",
+    "yacl"
   ],
   "sides": {
+    "better-clouds": "client",
+    "fabric-api": "both",
+    "ferrite-core": "both",
+    "iris": "client",
     "lithium": "both",
-    "ferrite-core": "both"
+    "lithostitched": "both",
+    "naturalist": "both",
+    "natures-spirit": "both",
+    "plasmo-voice": "both",
+    "plasmo-voice-groups-gui": "client",
+    "platform": "both",
+    "sodium": "client",
+    "talkingheads": "client",
+    "vanillabackport": "both",
+    "yacl": "both"
   },
   "files": [
+    {
+      "slug": "better-clouds",
+      "version": "1.13.11+1.21.1-fabric-release",
+      "side": "client",
+      "filename": "better-clouds-1.13.11+1.21.1-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/5srFLIaK/versions/IURyim1H/better-clouds-1.13.11%2B1.21.1-fabric.jar",
+      "sha1": "5550fb04a96e733d6016792088ff7c9526d1ea15",
+      "sha512": "4fd93b1ba5c12727460fdf260002f37fc887cda2971917a913728d6fa1831eeea3184923314f87440ec98f992b4a52c470dbcc1cbb94902da0150da414d2298d",
+      "size": 816134
+    },
     {
       "slug": "fabric-api",
       "version": "0.116.19+1.21.1",
@@ -35,6 +69,16 @@
       "size": 123450
     },
     {
+      "slug": "iris",
+      "version": "1.8.14-beta.1+1.21.1-fabric",
+      "side": "client",
+      "filename": "iris-fabric-1.8.14-beta.1+mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/bAo1Qhte/iris-fabric-1.8.14-beta.1%2Bmc1.21.1.jar",
+      "sha1": "6776c0340845887477bfa463acc736ce7fcb6de5",
+      "sha512": "a7fbb629793c52f0be8b049f787cb598879239b1ad8e1de62e103c8b9efff140e3232b93ef1f14e505d262897d8cf9505b1126396429ad4056bff969c8674e52",
+      "size": 2791343
+    },
+    {
       "slug": "lithium",
       "version": "mc1.21.1-0.15.4-fabric",
       "side": "both",
@@ -43,6 +87,56 @@
       "sha1": "7d82a004403b7780d4443d8e40361a55cfd0ae63",
       "sha512": "182064b00e6315e2255b857eaab8eb759e6b042ebd4cc8b855ff0d93f875a5a7188fac49f878d7b29d4ef7e6b6341190ad7f6f6f39f4a6d2c62003468b08e4c6",
       "size": 797454
+    },
+    {
+      "slug": "lithostitched",
+      "version": "1.8.1-fabric-21.1",
+      "side": "both",
+      "filename": "lithostitched-1.8.1-fabric-21.1.jar",
+      "url": "https://cdn.modrinth.com/data/XaDC71GB/versions/GZFp8lnS/lithostitched-1.8.1-fabric-21.1.jar",
+      "sha1": "f295e89ad7f18a2ba20da2deb33efabfbe63ed43",
+      "sha512": "4854c2bccc969c0a84d9600825d899b391353917e26eb5ce8dc190d666c10b59bdbe1c8a63e900c7473d7f774e71e63a2c0e6f9efa7f5577ed90710295bd2cd7",
+      "size": 1015426
+    },
+    {
+      "slug": "naturalist",
+      "version": "2.0.7+1.21.1-fabric",
+      "side": "both",
+      "filename": "naturalist-2.0.7-fabric-1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/F8BQNPWX/versions/VzAOvO8M/naturalist-2.0.7-fabric-1.21.1.jar",
+      "sha1": "bb4457dc3b03d6c305f877ac86f51140d28bb5e0",
+      "sha512": "ead3171f72f4291a242344cf3327ec8813ea020efe630889c0c9c331804a47542d1624c45ab072d9d467cad1542ab18a1cffc995efa793d4960444f410761392",
+      "size": 11281261
+    },
+    {
+      "slug": "natures-spirit",
+      "version": "2.2.6-1.21.1",
+      "side": "both",
+      "filename": "NaturesSpiritFabric-2.2.6-1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/WBvnqHfV/versions/SeqkFW07/NaturesSpiritFabric-2.2.6-1.21.1.jar",
+      "sha1": "b4ed02bf7c587daa51d898c8fa583acef975e0a4",
+      "sha512": "87630c3ed6535a7c08e476380ad95cfeedfe4f7c3bf3335de013ef0acec40fc5faf274cd69f50c01d330947b4c812dfbb6151383ba5f9f221f114b051207578d",
+      "size": 19140719
+    },
+    {
+      "slug": "plasmo-voice",
+      "version": "fabric-1.21.1-2.2.1",
+      "side": "both",
+      "filename": "plasmovoice-fabric-1.21.1-2.2.1.jar",
+      "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/YBiBLtbB/plasmovoice-fabric-1.21.1-2.2.1.jar",
+      "sha1": "a837688b9b48b6a09f3702ce28f7f8fe048f83f7",
+      "sha512": "342d00f723f3b444bfc284f560e6a2f097d029926a1b4994f5bec0952eba949010560dd2095f0f40402edd691032b857c02abf3117625ee711e467c03b2c962d",
+      "size": 14496583
+    },
+    {
+      "slug": "plasmo-voice-groups-gui",
+      "version": "1.1.0+plasmo.fabric.1.21.1",
+      "side": "client",
+      "filename": "pv-addon-groups-gui-fabric-1.21.1-1.0.0.jar",
+      "url": "https://cdn.modrinth.com/data/xoA8UQ48/versions/TdLuAbDl/pv-addon-groups-gui-fabric-1.21.1-1.0.0.jar",
+      "sha1": "527aac81961dd6818d42cb91b66e1ba6f6e72e00",
+      "sha512": "82c16a7fcd6f0a9c3ba4795cf998dcf4f37872ebe89693c5a2f1fc4bff77e2874739ef8cd9ade2ad065577e8119515ab180aaffd7d9b2a25a30658ca3e372a30",
+      "size": 1985455
     },
     {
       "slug": "platform",
@@ -55,6 +149,26 @@
       "size": 837643
     },
     {
+      "slug": "sodium",
+      "version": "mc1.21.1-0.8.13-fabric",
+      "side": "client",
+      "filename": "sodium-fabric-0.8.13+mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/SMxNOGZ6/sodium-fabric-0.8.13%2Bmc1.21.1.jar",
+      "sha1": "003c114c85ca88ef3362e018deb6aca0c682d6a1",
+      "sha512": "8614a374593698069a80ac74de8cd9c28f3928d16819a0e0d6320b538e823f7e54e8be06d5ea5a9c268beb0e02073209d1f831a02dede851588b972367680853",
+      "size": 1574609
+    },
+    {
+      "slug": "talkingheads",
+      "version": "1.2.0+1.21.1+fabric",
+      "side": "client",
+      "filename": "talking-heads-1.2.0+1.21.1+fabric.jar",
+      "url": "https://cdn.modrinth.com/data/Os35nfkh/versions/1ZM9YH7I/talking-heads-1.2.0%2B1.21.1%2Bfabric.jar",
+      "sha1": "3840a0c8f98b69103ea4df2733c85b795c563e77",
+      "sha512": "367487ea8c66197b51ec5af2355d89f1ec3ca30486c1ed82e8beb3c77e0c41596141ca2c10327e47320c2a52b1d6396891244c9b0003fcd48cad20cae55a86d5",
+      "size": 338370
+    },
+    {
       "slug": "vanillabackport",
       "version": "1.2.2",
       "side": "both",
@@ -63,6 +177,16 @@
       "sha1": "acbe2ddd1425fe608cab0cd0b9e7848c4293545a",
       "sha512": "5f5d60ea9d83e8bd0a7fe0965288868a9a1824863a0998f594bd88b39103cfe55fb91f9526f3ec70ec2bf0157627f9a850dcaa96321cbc19287088fdb33d2212",
       "size": 63988749
+    },
+    {
+      "slug": "yacl",
+      "version": "3.8.2+1.21.1-fabric",
+      "side": "both",
+      "filename": "yet_another_config_lib_v3-3.8.2+1.21.1-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/o3cDn8Vp/yet_another_config_lib_v3-3.8.2%2B1.21.1-fabric.jar",
+      "sha1": "e075503382f70715ab9fc6f66d603397a86eb3e0",
+      "sha512": "353169f85fa63e73ce9bdd0d4ddce54e3cbc4d71153a93c982f74c68fd93325986663f94fc2f2b10f4427e8b15a0485c608c5587b3840d933204b50ea4cb6d4c",
+      "size": 1131265
     }
   ]
 }

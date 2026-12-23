@@ -4,6 +4,8 @@
     ./mods.py update          resolve `projects` in mods.json (plus their required
                               dependencies) to the newest release for `minecraft`
                               on Fabric, and write the pinned files back
+    ./mods.py import PACK     take the exact mods of a .mrpack someone made in the
+                              Modrinth App or Prism (server/client split from it)
     ./mods.py mrpack OUT      write a Modrinth modpack (.mrpack) with every mod
                               players need too (side "both" or "client")
 
@@ -72,6 +74,41 @@ def update(cfg):
         print(f"{f['slug']:24} {f['version']:28} {f['side']}")
 
 
+def import_pack(cfg, path):
+    """Take the exact files of a player's .mrpack (Modrinth App / Prism export)."""
+    with zipfile.ZipFile(path) as z:
+        index = json.loads(z.read("modrinth.index.json"))
+    deps = index["dependencies"]
+    cfg["minecraft"], cfg["fabricLoader"] = deps["minecraft"], deps["fabric-loader"]
+    files = []
+    for f in index["files"]:
+        if not f["path"].startswith("mods/"):
+            continue
+        v = get(f"/version_file/{f['hashes']['sha1']}")
+        project = get(f"/project/{v['project_id']}")
+        env = f.get("env", {})
+        on_server = env.get("server", "required") != "unsupported"
+        on_client = env.get("client", "required") != "unsupported"
+        files.append({
+            "slug": project["slug"],
+            "version": v["version_number"],
+            "side": "both" if on_server and on_client else ("server" if on_server else "client"),
+            "filename": f["path"].removeprefix("mods/"),
+            "url": f["downloads"][0],
+            "sha1": f["hashes"]["sha1"],
+            "sha512": f["hashes"]["sha512"],
+            "size": f["fileSize"],
+        })
+    cfg["files"] = sorted(files, key=lambda f: f["slug"])
+    cfg["projects"] = [f["slug"] for f in cfg["files"]]
+    cfg["sides"] = {f["slug"]: f["side"] for f in cfg["files"]}
+    cfg["packName"] = index.get("name", cfg["packName"])
+    cfg["packVersion"] = index.get("versionId", cfg["packVersion"])
+    MODS.write_text(json.dumps(cfg, indent=2) + "\n")
+    for f in cfg["files"]:
+        print(f"{f['slug']:28} {f['version']:28} {f['side']}")
+
+
 def mrpack(cfg, out):
     index = {
         "formatVersion": 1,
@@ -97,6 +134,8 @@ if __name__ == "__main__":
     cfg = json.loads(MODS.read_text())
     if sys.argv[1:2] == ["update"]:
         update(cfg)
+    elif sys.argv[1:2] == ["import"] and len(sys.argv) == 3:
+        import_pack(cfg, sys.argv[2])
     elif sys.argv[1:2] == ["mrpack"] and len(sys.argv) == 3:
         mrpack(cfg, sys.argv[2])
     else:
