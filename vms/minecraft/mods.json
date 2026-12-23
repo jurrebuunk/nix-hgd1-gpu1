@@ -2,7 +2,7 @@
   "minecraft": "1.21.1",
   "fabricLoader": "0.20.1",
   "packName": "buunk Minecraft",
-  "packVersion": "1.0.0",
+  "packVersion": "1.0.1",
   "projects": [
     "better-clouds",
     "fabric-api",
@@ -121,13 +121,13 @@
     },
     {
       "slug": "plasmo-voice",
-      "version": "fabric-1.21.1-2.2.1",
+      "version": "fabric-1.21.1-2.1.17",
       "side": "both",
-      "filename": "plasmovoice-fabric-1.21.1-2.2.1.jar",
-      "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/YBiBLtbB/plasmovoice-fabric-1.21.1-2.2.1.jar",
-      "sha1": "a837688b9b48b6a09f3702ce28f7f8fe048f83f7",
-      "sha512": "342d00f723f3b444bfc284f560e6a2f097d029926a1b4994f5bec0952eba949010560dd2095f0f40402edd691032b857c02abf3117625ee711e467c03b2c962d",
-      "size": 14496583
+      "filename": "plasmovoice-fabric-1.21.1-2.1.17.jar",
+      "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/6Q2QmcUp/plasmovoice-fabric-1.21.1-2.1.17.jar",
+      "sha1": "1465f749d64c0861a5c91ec249167e9a59a6b1c0",
+      "sha512": "64e609532300865bc0388392f287fc0e62b030b2f3e637d058b88ee52967d515b6b018990149d65d7768f3ca8e94f007fcb3588b7dd49c5b5949f5ccefba6bba",
+      "size": 12365966
     },
     {
       "slug": "plasmo-voice-groups-gui",
