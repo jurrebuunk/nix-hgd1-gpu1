@@ -12,6 +12,7 @@ clean, and everything about it is in this folder.
 | Address for players | `mc.buunk.org` (WARP only) |
 | VM | `hgd1-minecraft`, `10.10.20.51` on `br0`, 2 vCPU on host core 0, 6 GiB (4 GiB Java heap), 40 GiB disk |
 | Data | `/var/lib/microvms/minecraft/var-lib.img` on the host; inside: `/var/lib/minecraft/buunk` |
+| Sleep | lazymc on `:25565`: the server is off until someone joins, stops after 10 min empty |
 | Backups | Nightly at 05:00 inside the VM, `/var/lib/minecraft-backups`, 7 days |
 
 ## How players get in
@@ -48,12 +49,25 @@ Send them that file. It holds the mods the server has (it downloads them from
 Modrinth with pinned hashes). Visual mods (Sodium, Iris, shaders) are up to each
 player and don't need the server.
 
+## Sleep and wake
+
+To save power and noise, the server only runs while it's used. **lazymc**
+(`minecraft-lazymc`) answers on port 25565 and shows *Asleep: join to wake it
+up* in the server list. The first join starts the server: that player sees
+*starting* and joins again after about a minute. After 10 minutes with nobody
+online, lazymc stops the server again. The real server listens on
+`127.0.0.1:25566` and Plasmo Voice keeps UDP 25565. Timings are in `guest.nix`
+(`sleep_after`). For it to run all the time: `sudo systemctl start
+minecraft-server-buunk`. lazymc still stops it after 10 minutes empty, so stop
+`minecraft-lazymc` first.
+
 ## Daily use
 
 ```sh
 ssh jurre@10.10.20.51                              # needs WARP on vnet hgd1-admin
 tmux -S /run/minecraft/buunk.sock attach           # console; Ctrl+b d to leave
-sudo systemctl restart minecraft-server-buunk      # restart only the server
+sudo systemctl start minecraft-server-buunk        # wake it without joining
+sudo systemctl stop minecraft-server-buunk         # put it to sleep now
 sudo systemctl start minecraft-backup              # backup now
 ```
 
