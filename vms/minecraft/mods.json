@@ -2,40 +2,53 @@
   "minecraft": "1.21.1",
   "fabricLoader": "0.20.1",
   "packName": "buunk Minecraft",
-  "packVersion": "1.0.1",
+  "packVersion": "1.0.0",
   "projects": [
     "better-clouds",
+    "cloth-config",
     "fabric-api",
+    "fabric-language-kotlin",
     "ferrite-core",
+    "fzzy-config",
     "iris",
     "lithium",
     "lithostitched",
+    "musket-mod",
     "naturalist",
     "natures-spirit",
     "plasmo-voice",
-    "plasmo-voice-groups-gui",
     "platform",
+    "pv-addon-groups",
     "sodium",
+    "subtle-effects",
     "talkingheads",
     "vanillabackport",
-    "yacl",
-    "pv-addon-groups"
+    "xaeros-minimap",
+    "xaeros-world-map",
+    "yacl"
   ],
   "sides": {
     "better-clouds": "client",
+    "cloth-config": "both",
     "fabric-api": "both",
+    "fabric-language-kotlin": "both",
     "ferrite-core": "both",
+    "fzzy-config": "both",
     "iris": "client",
     "lithium": "both",
     "lithostitched": "both",
+    "musket-mod": "both",
     "naturalist": "both",
     "natures-spirit": "both",
     "plasmo-voice": "both",
-    "plasmo-voice-groups-gui": "client",
     "platform": "both",
+    "pv-addon-groups": "server",
     "sodium": "client",
+    "subtle-effects": "both",
     "talkingheads": "client",
     "vanillabackport": "both",
+    "xaeros-minimap": "both",
+    "xaeros-world-map": "both",
     "yacl": "both"
   },
   "files": [
@@ -50,6 +63,16 @@
       "size": 816134
     },
     {
+      "slug": "cloth-config",
+      "version": "15.0.166+fabric",
+      "side": "both",
+      "filename": "cloth-config-15.0.166-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/cJ3qekXn/cloth-config-15.0.166-fabric.jar",
+      "sha1": "7953cdac56f2849b7232c68e8bebb9168c8e312f",
+      "sha512": "f6f45ffb35a534d86cffd04131109c5011843ce910a17599485a9658e0697528e2735e8f2253fd7fc3ec8f46d7e0404275ff1bac2327644ed7219961aeaf9551",
+      "size": 1157952
+    },
+    {
       "slug": "fabric-api",
       "version": "0.116.19+1.21.1",
       "side": "both",
@@ -60,6 +83,16 @@
       "size": 2453994
     },
     {
+      "slug": "fabric-language-kotlin",
+      "version": "1.14.4+kotlin.2.5.0",
+      "side": "both",
+      "filename": "fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar",
+      "url": "https://cdn.modrinth.com/data/Ha28R6CL/versions/5gm6MHc3/fabric-language-kotlin-1.14.4%2Bkotlin.2.5.0.jar",
+      "sha1": "0f6486d270a42d8004139b593fee2367756a3b2b",
+      "sha512": "abba59557a24f1a8d01d5d34106bea4ab3af5e20a3329ca09ec838247105eacdcadf8c6bbf8c94a7849623df6b28efab17dd6fbe3729a57c83af982db6e9aac7",
+      "size": 8344584
+    },
+    {
       "slug": "ferrite-core",
       "version": "7.0.3-fabric",
       "side": "both",
@@ -68,6 +101,16 @@
       "sha1": "a8a6a34fcda177da2828cedef44e0e538cf78aad",
       "sha512": "3ad31620fac4ff44327dc7dedbe162b2d978f3f246dc16255a6e400ce9592a0d326fe36a626f3c1bf30a11f813093cbb4dcc107af039cff724d0cdf648541fdf",
       "size": 123450
+    },
+    {
+      "slug": "fzzy-config",
+      "version": "0.7.7+1.21",
+      "side": "both",
+      "filename": "fzzy_config-0.7.7+1.21.jar",
+      "url": "https://cdn.modrinth.com/data/hYykXjDp/versions/zFccjYag/fzzy_config-0.7.7%2B1.21.jar",
+      "sha1": "5e96a2f5b0a26417c7f10f5bdbeaa62ec4ec4cd9",
+      "sha512": "a194badb7c3ab2f3d3ddbf2b2b101ea086b9d3a494f686ad19ed55622acface8de6568d4077021d4fa3314acf2c9d11df0693e64f2a316307b5c6ae883234e50",
+      "size": 2387721
     },
     {
       "slug": "iris",
@@ -100,6 +143,16 @@
       "size": 1015426
     },
     {
+      "slug": "musket-mod",
+      "version": "1.5.4",
+      "side": "both",
+      "filename": "musketmod-1.21.1-fabric-1.5.4.jar",
+      "url": "https://cdn.modrinth.com/data/967vM4zw/versions/qTBFjQQI/musketmod-1.21.1-fabric-1.5.4.jar",
+      "sha1": "3e02ccfb75ff3bfe8bb148f6e65f86c0e0bc5e70",
+      "sha512": "621babe8494f22fd4c7d23caed7b7961584936bd6ef2cf0b32d205995cd35bea7ba7a4b94b942d4f362cee0b65899b596d9fc0ec5637ccba726af69d01d644c4",
+      "size": 448468
+    },
+    {
       "slug": "naturalist",
       "version": "2.0.7+1.21.1-fabric",
       "side": "both",
@@ -128,16 +181,6 @@
       "sha1": "1465f749d64c0861a5c91ec249167e9a59a6b1c0",
       "sha512": "64e609532300865bc0388392f287fc0e62b030b2f3e637d058b88ee52967d515b6b018990149d65d7768f3ca8e94f007fcb3588b7dd49c5b5949f5ccefba6bba",
       "size": 12365966
-    },
-    {
-      "slug": "plasmo-voice-groups-gui",
-      "version": "1.1.0+plasmo.fabric.1.21.1",
-      "side": "client",
-      "filename": "pv-addon-groups-gui-fabric-1.21.1-1.0.0.jar",
-      "url": "https://cdn.modrinth.com/data/xoA8UQ48/versions/TdLuAbDl/pv-addon-groups-gui-fabric-1.21.1-1.0.0.jar",
-      "sha1": "527aac81961dd6818d42cb91b66e1ba6f6e72e00",
-      "sha512": "82c16a7fcd6f0a9c3ba4795cf998dcf4f37872ebe89693c5a2f1fc4bff77e2874739ef8cd9ade2ad065577e8119515ab180aaffd7d9b2a25a30658ca3e372a30",
-      "size": 1985455
     },
     {
       "slug": "platform",
@@ -170,6 +213,16 @@
       "size": 1574609
     },
     {
+      "slug": "subtle-effects",
+      "version": "1.15.3",
+      "side": "both",
+      "filename": "SubtleEffects-fabric-1.21.1-1.15.3.jar",
+      "url": "https://cdn.modrinth.com/data/4q8UOK1d/versions/MYSPMJrC/SubtleEffects-fabric-1.21.1-1.15.3.jar",
+      "sha1": "cabc0dbecef5970b229e5918e2433b3a01f641e9",
+      "sha512": "87698eafd9f3262978f6b3ea85d732c30881a7b549d77e948f0aa33464be1afb74b3e72eff6265f0a99edb7fb0093d1177a4e756c1550496313f72d7852cb255",
+      "size": 3492627
+    },
+    {
       "slug": "talkingheads",
       "version": "1.2.0+1.21.1+fabric",
       "side": "client",
@@ -188,6 +241,26 @@
       "sha1": "acbe2ddd1425fe608cab0cd0b9e7848c4293545a",
       "sha512": "5f5d60ea9d83e8bd0a7fe0965288868a9a1824863a0998f594bd88b39103cfe55fb91f9526f3ec70ec2bf0157627f9a850dcaa96321cbc19287088fdb33d2212",
       "size": 63988749
+    },
+    {
+      "slug": "xaeros-minimap",
+      "version": "fabric-1.21.1-26.6.0",
+      "side": "both",
+      "filename": "xaerominimap-fabric-1.21.1-26.6.0.jar",
+      "url": "https://cdn.modrinth.com/data/1bokaNcj/versions/W4dcLcUs/xaerominimap-fabric-1.21.1-26.6.0.jar",
+      "sha1": "5fbb03dd3f22c0c3d5466d1366222d7d277a8df3",
+      "sha512": "bad6dfbdfa4fa83c10155380e44e7c7a181c86144cbb377548a3df94e1fdadb88a27dbf18dca89bf8748a49a1c485a03b458e1f74a7881029763297106ed26b7",
+      "size": 2234556
+    },
+    {
+      "slug": "xaeros-world-map",
+      "version": "fabric-1.21.1-1.47.0",
+      "side": "both",
+      "filename": "xaeroworldmap-fabric-1.21.1-1.47.0.jar",
+      "url": "https://cdn.modrinth.com/data/NcUtCpym/versions/XIR7GzC3/xaeroworldmap-fabric-1.21.1-1.47.0.jar",
+      "sha1": "db7ad23fe512dbc13a8286844fd9277c08a7ef5a",
+      "sha512": "7bdf96a45ab729ad5b8c56b1de421ab8c94006a65e62f21e45a4733a38a7a1655b8be03ef3bdfcdc52401c66894b9f4f80fc28b41d47a787a9fa45094629f5c7",
+      "size": 1456162
     },
     {
       "slug": "yacl",
