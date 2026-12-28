@@ -67,6 +67,12 @@ in
         vendor = 16700; # 0x413c
         product = 12314; # 0x301a
       }
+      {
+        # USB microphone (Jieli "UACDemoV1.0" chip) for voice chat in games
+        name = "usb-microphone";
+        vendor = 19530; # 0x4c4a
+        product = 16725; # 0x4155
+      }
     ];
   };
 }
