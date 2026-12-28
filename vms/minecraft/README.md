@@ -84,6 +84,19 @@ From the host: `sudo systemctl restart microvm@minecraft` restarts the VM.
 Server settings (`serverProperties`, the whitelist) are in `guest.nix`. To use a
 whitelist: set `white-list = true` and fill `whitelist = { name = "uuid"; }`.
 
+## worldscout (maps)
+
+`local-mods/worldscout-*.jar` is our own server-only mod (source:
+`~/repos/buunk-mc-bot/worldscout`). In the console (op only):
+
+- `worldscout map <radius> <step> [x z]`: biome and surface height on a grid,
+  sampled from the world generator without generating chunks, on a
+  low-priority thread
+- `worldscout biomeinfo`: per biome the placed features (trees, ores, rocks),
+  spawns and colours
+
+Output: `/var/lib/minecraft/buunk/worldscout/*.json`.
+
 ## Performance
 
 The VM shares host core 0 with Laya and host services, and never uses the gaming

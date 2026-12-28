@@ -196,6 +196,12 @@ in
             name = lib.strings.sanitizeDerivationName f.filename;
           };
         }) serverMods
+        # Our own server-only mods (source in buunk-mc-bot): worldscout samples
+        # biomes/heights for maps without generating chunks.
+        ++ map (name: {
+          inherit name;
+          path = ./local-mods + "/${name}";
+        }) (builtins.attrNames (builtins.readDir ./local-mods))
       );
     };
   };
