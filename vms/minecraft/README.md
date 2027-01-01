@@ -4,7 +4,7 @@ Minecraft 1.21.1 on Fabric with the player pack *buunk Minecraft* (`mods.json`):
 Vanilla Backport (Pale Garden, Creaking, Happy Ghast, mob variants, bundles),
 Nature's Spirit + Lithostitched (world generation), Naturalist (animals),
 Plasmo Voice (proximity voice chat, UDP on the game port), Musket Mod,
-Xaero's Minimap and World Map, Subtle Effects, Lithium and
+Xaero's Minimap and World Map, JEI (recipes), Subtle Effects, Lithium and
 FerriteCore; Sodium, Iris, Better Clouds and Talking Heads are client-only. It runs in its own NixOS microVM on `hgd1-gpu1`, so the host stays
 clean, and everything about it is in this folder.
 

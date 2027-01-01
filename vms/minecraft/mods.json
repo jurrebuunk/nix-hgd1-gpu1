@@ -2,7 +2,7 @@
   "minecraft": "1.21.1",
   "fabricLoader": "0.20.1",
   "packName": "buunk Minecraft",
-  "packVersion": "1.0.0",
+  "packVersion": "1.1.0",
   "projects": [
     "better-clouds",
     "cloth-config",
@@ -25,7 +25,9 @@
     "vanillabackport",
     "xaeros-minimap",
     "xaeros-world-map",
-    "yacl"
+    "yacl",
+    "mezzconfig",
+    "jei"
   ],
   "sides": {
     "better-clouds": "client",
@@ -35,8 +37,10 @@
     "ferrite-core": "both",
     "fzzy-config": "both",
     "iris": "client",
+    "jei": "both",
     "lithium": "both",
     "lithostitched": "both",
+    "mezzconfig": "both",
     "musket-mod": "both",
     "naturalist": "both",
     "natures-spirit": "both",
@@ -123,6 +127,16 @@
       "size": 2791343
     },
     {
+      "slug": "jei",
+      "version": "19.76.1.484",
+      "side": "both",
+      "filename": "jei-1.21.1-fabric-19.76.1.484.jar",
+      "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/VCxABAyw/jei-1.21.1-fabric-19.76.1.484.jar",
+      "sha1": "657edddc98fa3e387426548d0079aec60a803dbf",
+      "sha512": "8751468c71ff32b9e6f34a9826cefb971ba84981965e76e6cec10fa65aaa22fb2daaded42aa3a8983077917c1e3dd716b180be47ea8b7a4f0b70bc2a2a98edb2",
+      "size": 7141160
+    },
+    {
       "slug": "lithium",
       "version": "mc1.21.1-0.15.4-fabric",
       "side": "both",
@@ -141,6 +155,16 @@
       "sha1": "f295e89ad7f18a2ba20da2deb33efabfbe63ed43",
       "sha512": "4854c2bccc969c0a84d9600825d899b391353917e26eb5ce8dc190d666c10b59bdbe1c8a63e900c7473d7f774e71e63a2c0e6f9efa7f5577ed90710295bd2cd7",
       "size": 1015426
+    },
+    {
+      "slug": "mezzconfig",
+      "version": "0.7.6",
+      "side": "both",
+      "filename": "mezz_config-1.21.1-fabric-0.7.6.jar",
+      "url": "https://cdn.modrinth.com/data/7tEfOcA7/versions/PX8ilsBA/mezz_config-1.21.1-fabric-0.7.6.jar",
+      "sha1": "3e07ce752e802e66b4caf052cce88e676573851f",
+      "sha512": "282826b74c87e2e6d5d15ae56de8d38f10474f16d42c20e437ccbcc1690fd5394fc655e6fad7c9c813089661a40e3417290bae192e22cfea4d6c0de6326cf7cf",
+      "size": 395153
     },
     {
       "slug": "musket-mod",
